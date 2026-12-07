@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="REMOTO-V1" />
+  <title>REMOTO-V1 arceus</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTQlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI3MiI+UkVNT1RPLVYxPC90ZXh0Pjwvc3ZnPg==" />
+  <link rel="icon" type="image/png" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTQlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI3MiI+UkVNT1RPLVYxPC90ZXh0Pjwvc3ZnPg==" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    :root {
+      --bg-body: #09090b;
+      --bg-card: #121215;
+      --bg-card-hover: #18181c;
+      --bg-input: #0d0d10;
+      --border-subtle: #222227;
+      --border-active: #e4e4e7;
+      --text-main: #f4f4f5;
+      --text-muted: #8e8e98;
+      --accent-white: #ffffff;
+      --accent-silver: #d4d4d8;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --nav-bg: #0c0c0e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* --- TELA DE VERIFICAÇÃO DE LICENÇA --- */
+    #license-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-body);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .license-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .license-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid #2e2e36;
+      margin-bottom: 16px;
+    }
+
+    .license-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .license-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .device-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #18181d;
+      border: 1px solid #2a2a32;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--accent-silver);
+      margin-bottom: 18px;
+    }
+
+    .license-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .license-input:focus {
+      border-color: var(--accent-white);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #1c1c21;
+      border: 1px solid #383842;
+      color: var(--text-main);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: #27272e;
+    }
+
+    .btn-white {
+      background: var(--accent-white);
+      color: #09090b;
+      border: none;
+    }
+
+    .btn-white:active {
+      background: #d4d4d8;
+    }
+
+    .license-error {
+      color: var(--accent-red);
+      font-size: 12px;
+      margin-top: 12px;
+      min-height: 16px;
+    }
+
+    /* --- APP PRINCIPAL --- */
+    #app-container {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Header igual à imagem 2 */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--bg-body);
+      border-bottom: 1px solid #16161a;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid #2b2b33;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .btn-logout {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #161214;
+      border: 1px solid #351c21;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    /* Contenido Principal */
+    .main-content {
+      padding: 16px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards exactamente como la imagen 2 (negro mate, bordes sutiles) */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      font-size: 13.5px;
+    }
+
+    .info-row .key {
+      color: var(--text-muted);
+    }
+
+    .info-row .val {
+      color: var(--text-main);
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 10px 0;
+    }
+
+    .ip-display-box {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .ip-device-msg {
+      font-size: 12px;
+      color: #a1a1aa;
+      background: #0d0d10;
+      border: 1px solid #1f1f24;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .btn-outline {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #303038;
+      color: var(--text-main);
+      padding: 13px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-outline:active {
+      background: #1c1c22;
+    }
+
+    /* Switches exactos solicitados */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid #1a1a1f;
+    }
+
+    .switch-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .switch-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch-info i {
+      font-size: 18px;
+      color: var(--accent-silver);
+    }
+
+    .switch-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #232329;
+      border: 1px solid #32323b;
+      transition: 0.25s;
+      border-radius: 25px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 17px;
+      width: 17px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #8e8e98;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #f4f4f5;
+      border-color: #ffffff;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(21px);
+      background-color: #09090b;
+    }
+
+    /* Barra oculta para Bug Defecto V2 (Velocidad x1 / x2) */
+    #bug-defecto-bar {
+      display: none;
+      background: #0d0d10;
+      border: 1px solid #26262e;
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 6px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #bug-defecto-bar.visible {
+      display: flex;
+    }
+
+    .speed-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .speed-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .speed-btn {
+      background: #16161b;
+      border: 1px solid #2a2a33;
+      color: var(--text-muted);
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .speed-btn.active {
+      background: var(--accent-white);
+      color: #09090b;
+      border-color: var(--accent-white);
+    }
+
+    /* Botón INJETAR */
+    .btn-inject {
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
+      color: #09090b;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
+      transition: transform 0.15s;
+    }
+
+    .btn-inject:active {
+      transform: scale(0.98);
+    }
+
+    /* --- TEXTURA (Estilo tarjetas de imagen 1/3 en NEGRO SIN MORADO + Inventario Alok Renacido) --- */
+    .texture-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .texture-main-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .texture-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .char-select-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-silver);
+      margin-bottom: 10px;
+    }
+
+    /* Tarjeta seleccionable estilo Jax/Goku de imagen 1 pero en Negro/Plata (cero morado) */
+    .texture-char-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111114;
+      border: 1.5px solid #26262e;
+      border-radius: 16px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .texture-char-card.selected {
+      background: linear-gradient(135deg, #1b1b20 0%, #101013 100%);
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
+    }
+
+    .char-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .char-avatar-box {
+      width: 68px;
+      height: 78px;
+      background: #18181d;
+      border: 1px solid #2b2b34;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .char-info h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .char-info p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .radio-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #3a3a45;
+      background: #18181d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .texture-char-card.selected .radio-circle {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    /* Inventario de prendas de Alok Renacido */
+    .inventory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .inv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .inv-item.equipped {
+      border-color: #a1a1aa;
+      background: #16161a;
+    }
+
+    .inv-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .inv-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: #1a1a20;
+      border: 1px solid #2b2b35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-silver);
+      font-size: 20px;
+    }
+
+    .inv-meta h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .inv-meta span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .inv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1b1b21;
+      border: 1px solid #2f2f39;
+      color: var(--accent-silver);
+    }
+
+    .inv-item.equipped .inv-badge {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    /* --- HISTÓRICO --- */
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #1a1a1f;
+      font-size: 12.5px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-time {
+      color: var(--text-muted);
+      font-family: monospace;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .log-msg {
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    /* --- DOWNLOAD / VPN PROFILE --- */
+    .vpn-box {
+      background: #0d0d10;
+      border: 1px solid #24242c;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: var(--accent-silver);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    /* --- BOTTOM NAVIGATION BAR (Idéntica a imagen 2 con ph ph-) --- */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid #1c1c21;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: color 0.15s;
+    }
+
+    .nav-btn i {
+      font-size: 21px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-white);
+    }
+
+    /* Toast de notificación */
+    #toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #18181d;
+      border: 1px solid #353540;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE VERIFICAÇÃO DE LICENÇA -->
+  <div id="license-screen">
+    <div class="license-box">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTQlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI3MiI+UkVNT1RPLVYxPC90ZXh0Pjwvc3ZnPg==" alt="REMOTO-V1 arceus" class="license-logo" />
+      <div class="license-title">VERIFICAÇÃO DE LICENÇA</div>
+      <div class="license-subtitle">REMOTO-V1 arceus • Proxy &amp; Mitmproxy Engine</div>
+      <div class="device-badge" id="login-device-badge">
+        <i class="ph ph-device-mobile"></i>
+        <span id="detected-os-label">Detectando sistema...</span>
+      </div>
+      <input type="text" id="license-input" class="license-input" placeholder="REMOTO-XXXXX-XXXX" autocomplete="off" />
+      <button id="btn-verify-license" class="btn-primary btn-white">
+        <i class="ph ph-key"></i>
+        <span>ATIVAR LICENÇA</span>
+      </button>
+      <div id="license-error" class="license-error"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="app-container">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iIzA1MDUwNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTQlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI3MiI+UkVNT1RPLVYxPC90ZXh0Pjwvc3ZnPg==" alt="Logo" class="header-icon" />
+        <span class="header-title" id="header-platform-title">REMOTO-V1 ARCEUS</span>
+      </div>
+      <div class="header-right">
+        <span class="status-dot" title="Proxy Conectado"></span>
+        <button class="btn-logout" id="btn-logout" title="Sair da Licença">
+          <i class="ph ph-sign-out"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ABA 1: PAINEL (Igual à imagem 2 + Switches + Injetar) -->
+      <section id="tab-painel" class="tab-view active">
+        <!-- Card REDE -->
+        <div class="card">
+          <div class="card-label">REDE</div>
+          <div class="info-row">
+            <span class="key">IP Registrado</span>
+            <span class="val" id="ip-registrado">Detectando...</span>
+          </div>
+          <div class="info-row">
+            <span class="key">IP Atual</span>
+            <span class="val" id="ip-atual">Detectando...</span>
+          </div>
+        </div>
+
+        <!-- Card ALTERAR IP -->
+        <div class="card">
+          <div class="card-label">ALTERAR IP</div>
+          <div class="ip-display-box" id="ip-box-display">0.0.0.0</div>
+          <div class="ip-device-msg" id="ip-device-status">
+            Aguardando detecção de rede e dispositivo...
+          </div>
+          <button class="btn-outline" id="btn-alterar-ip">
+            <i class="ph ph-arrows-clockwise"></i>
+            <span>Alterar IP</span>
+          </button>
+        </div>
+
+        <!-- Card LICENÇA -->
+        <div class="card">
+          <div class="card-label">LICENÇA</div>
+          <div class="ip-display-box" id="active-license-key">REMOTO-XXXX-XXXX</div>
+          <div class="divider"></div>
+          <div class="info-row">
+            <span class="key">Expira em</span>
+            <span class="val" id="license-expiry-display">--</span>
+          </div>
+          <div class="info-row">
+            <span class="key">Dispositivo</span>
+            <span class="val" id="license-platform-display">--</span>
+          </div>
+        </div>
+
+        <!-- Card AUXÍLIO / FUNÇÕES -->
+        <div class="card">
+          <div class="card-label">FUNÇÕES DO PROXY</div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <i class="ph ph-crosshair"></i>
+              <span class="switch-title">Activar Aimbot</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-setting="aimbot">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <i class="ph ph-target"></i>
+              <span class="switch-title">Cabeça puxada</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-setting="cabeca-puxada">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <i class="ph ph-lightning"></i>
+              <span class="switch-title">Troca de arma instantânea</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-setting="troca-arma">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <i class="ph ph-person-simple-run"></i>
+              <span class="switch-title">Back jump</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-setting="back-jump">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <i class="ph ph-gauge"></i>
+              <span class="switch-title">Bug defecto V2</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-setting="bug-defecto-v2" id="toggle-bug-defecto">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Barra oculta que aparece ao ativar Bug defecto V2 (Velocidade x1 / x2) -->
+          <div id="bug-defecto-bar">
+            <div class="speed-header">
+              <span>SELECIONE A VELOCIDADE</span>
+              <span id="speed-current-label">X1</span>
+            </div>
+            <div class="speed-selector">
+              <button type="button" class="speed-btn active" data-speed="1">X1</button>
+              <button type="button" class="speed-btn" data-speed="2">X2</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTÃO INJETAR -->
+        <button class="btn-inject" id="btn-injetar">
+          <i class="ph ph- syringe" style="display:none"></i>
+          <i class="ph ph-needle"></i>
+          <span>INJETAR</span>
+        </button>
+      </section>
+
+      <!-- ABA 2: HISTÓRICO -->
+      <section id="tab-historico" class="tab-view">
+        <div class="card">
+          <div class="card-label">HISTÓRICO DE CONEXÃO &amp; MITMPROXY</div>
+          <div id="history-log-list"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3: TEXTURA (Layout imagen 1 en negro sin morado + Mod trang phục / Alok Renacido) -->
+      <section id="tab-textura" class="tab-view">
+        <div class="texture-header-card">
+          <div class="texture-main-title">Mod trang phục</div>
+          <div class="texture-sub">Chọn nhân vật rồi chọn đồ muốn đổi</div>
+          <div class="char-select-label">
+            <span>Chọn nhân vật</span>
+            <span>1 nhân vật</span>
+          </div>
+
+          <!-- Tarjeta de Alok Renacido estilo imagen 1 pero totalmente oscura/negra -->
+          <div class="texture-char-card selected" id="alok-char-card">
+            <div class="char-left">
+              <div class="char-avatar-box">
+                <!-- Personaje Alok Renacido SVG estilizado con el conjunto completo -->
+                <svg width="56" height="72" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Aura oscura -->
+                  <circle cx="32" cy="40" r="26" fill="#27272a" fill-opacity="0.45"/>
+                  <!-- Cabello Mũ Lãng khách tím (plateado/blanco) -->
+                  <path d="M21 18C21 11 43 11 43 18L45 24L19 24L21 18Z" fill="#e4e4e7"/>
+                  <path d="M18 19L24 12L32 15L40 12L46 19L42 22H22L18 19Z" fill="#ffffff"/>
+                  <!-- Cabeza & Máscara Mặt nạ Ông hoàng Giai điệu -->
+                  <rect x="24" y="19" width="16" height="15" rx="6" fill="#d6a37a"/>
+                  <rect x="23" y="23" width="18" height="4.5" rx="2" fill="#18181b" stroke="#f4f4f5" stroke-width="1.2"/>
+                  <path d="M25 29H39L37 34H27L25 29Z" fill="#27272a"/>
+                  <!-- Torso Áo Cú Đấm Bóng Đêm -->
+                  <path d="M19 36L25 34H39L45 36L48 52H41L40 42V55H24V42L23 52H16L19 36Z" fill="#18181b" stroke="#71717a" stroke-width="1.2"/>
+                  <path d="M28 35H36V54H28V35Z" fill="#27272a"/>
+                  <!-- Pantalones Quần Cao bồi hiện đại -->
+                  <path d="M24 55H31V74H24V55Z" fill="#1f1f23" stroke="#52525b" stroke-width="1"/>
+                  <path d="M33 55H40V74H33V55Z" fill="#1f1f23" stroke="#52525b" stroke-width="1"/>
+                  <!-- Zapatos Hotboy Thể Thao -->
+                  <rect x="22" y="74" width="10" height="5" rx="2" fill="#f4f4f5"/>
+                  <rect x="32" y="74" width="10" height="5" rx="2" fill="#f4f4f5"/>
+                </svg>
+              </div>
+              <div class="char-info">
+                <h3>Alok Renacido</h3>
+                <p>Personagem: Alok Despertado (Original)</p>
+              </div>
+            </div>
+            <div class="radio-circle" id="alok-radio-check">
+              <i class="ph ph-check"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventario de prendas reales solicitadas -->
+        <div class="card">
+          <div class="card-label">INVENTÁRIO DE TEXTURAS • ALOK RENACIDO</div>
+          <div class="inventory-list" id="texture-inventory-list">
+            <div class="inv-item equipped" data-tex-slot="toc">
+              <div class="inv-item-left">
+                <div class="inv-thumb"><i class="ph ph-crown-simple"></i></div>
+                <div class="inv-meta">
+                  <h4>Tóc</h4>
+                  <span>Mũ Lãng khách tím</span>
+                </div>
+              </div>
+              <span class="inv-badge"><i class="ph ph-tag"></i> Texture</span>
+            </div>
+
+            <div class="inv-item equipped" data-tex-slot="mat">
+              <div class="inv-item-left">
+                <div class="inv-thumb"><i class="ph ph-smiley"></i></div>
+                <div class="inv-meta">
+                  <h4>Mặt</h4>
+                  <span>Mặt Tiệc cuồng loạn</span>
+                </div>
+              </div>
+              <span class="inv-badge"><i class="ph ph-tag"></i> Texture</span>
+            </div>
+
+            <div class="inv-item equipped" data-tex-slot="na">
+              <div class="inv-item-left">
+                <div class="inv-thumb"><i class="ph ph-sunglasses"></i></div>
+                <div class="inv-meta">
+                  <h4>Nạ</h4>
+                  <span>Mặt nạ Ông hoàng Giai điệu</span>
+                </div>
+              </div>
+              <span class="inv-badge"><i class="ph ph-tag"></i> Texture</span>
+            </div>
+
+            <div class="inv-item equipped" data-tex-slot="ao">
+              <div class="inv-item-left">
+                <div class="inv-thumb"><i class="ph ph-t-shirt"></i></div>
+                <div class="inv-meta">
+                  <h4>Áo</h4>
+                  <span>Áo Cú Đấm Bóng Đêm</span>
+                </div>
+              </div>
+              <span class="inv-badge"><i class="ph ph-tag"></i> Texture</span>
+            </div>
+
+            <div class="inv-item equipped" data-tex-slot="quan">
+              <div class="inv-item-left">
+                <div class="inv-thumb"><i class="ph ph-pants"></i></div>
+                <div class="inv-meta">
+                  <h4>Quần</h4>
+                  <span>Quần Cao bồi hiện đại</span>
+                </div>
+              </div>
+              <span class="inv-badge"><i class="ph ph-tag"></i> Texture</span>
+            </div>
+
+            <div class="inv-item equipped" data-tex-slot="giay">
+              <div class="inv-item-left">
+                <div class="inv-thumb"><i class="ph ph-sneaker"></i></div>
+                <div class="inv-meta">
+                  <h4>Giày</h4>
+                  <span>Hotboy Thể Thao (Giày)</span>
+                </div>
+              </div>
+              <span class="inv-badge"><i class="ph ph-tag"></i> Texture</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <button class="btn-primary btn-white" id="btn-apply-texture">
+              <i class="ph ph-sparkle"></i>
+              <span>APLICAR TEXTURA NO INVENTÁRIO</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: DOWNLOAD (Perfil VPN / Certificado seguro iOS & Android) -->
+      <section id="tab-download" class="tab-view">
+        <div class="card">
+          <div class="card-label">PERFIL VPN &amp; CERTIFICADO PROXY REMOTO</div>
+          <div class="vpn-box">
+            <strong>Instruções de Instalação (Português):</strong><br><br>
+            1. Clique no botão abaixo para baixar o perfil de configuração segura (<code>REMOTO-V1-arceus.mobileconfig</code> para iOS ou <code>REMOTO-V1-Proxy.conf</code> para Android).<br>
+            2. Após o download, <strong>vá a Ajustes &gt; VPN e DNS &lt;Instalar certificado ou DNS&gt;</strong> e ative o perfil <strong>REMOTO-V1 arceus</strong>.<br>
+            3. Certificado assinado localmente via Mitmproxy Root CA (100% limpo, sem scripts maliciosos).
+          </div>
+          <button class="btn-primary btn-white" id="btn-install-proxy">
+            <i class="ph ph-download-simple"></i>
+            <span>Instalar proxy remoto</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ABA 5: CONFIG -->
+      <section id="tab-config" class="tab-view">
+        <div class="card">
+          <div class="card-label">CONFIGURAÇÕES DO SISTEMA</div>
+          <div class="info-row">
+            <span class="key">Pacote Alvo Detectado</span>
+            <span class="val" id="cfg-target-pkg">com.dts.freefireth</span>
+          </div>
+          <div class="info-row">
+            <span class="key">Deep Link URI</span>
+            <span class="val" id="cfg-target-uri">freefire://</span>
+          </div>
+          <div class="info-row">
+            <span class="key">Motor Proxy</span>
+            <span class="val">Mitmproxy v10.4 + C++ IL2CPP</span>
+          </div>
+          <div class="info-row">
+            <span class="key">Versão do Painel</span>
+            <span class="val">REMOTO-V1 arceus</span>
+          </div>
+          <div class="divider"></div>
+          <button class="btn-outline" id="btn-switch-ff-version">
+            <i class="ph ph-swap"></i>
+            <span>Alternar Free Fire / Free Fire MAX</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR IDÊNTICA À IMAGEM 2 -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="painel">
+        <i class="ph ph-house"></i>
+        <span>Painel</span>
+      </button>
+      <button class="nav-btn" data-tab="historico">
+        <i class="ph ph-clock-counter-clockwise"></i>
+        <span>Histórico</span>
+      </button>
+      <button class="nav-btn" data-tab="textura">
+        <i class="ph ph-user"></i>
+        <span>Textura</span>
+      </button>
+      <button class="nav-btn" data-tab="download">
+        <i class="ph ph-download-simple"></i>
+        <span>Download</span>
+      </button>
+      <button class="nav-btn" data-tab="config">
+        <i class="ph ph-gear"></i>
+        <span>Config</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
